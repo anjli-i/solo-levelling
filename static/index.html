@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Solo Levelling</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero-panel panel">
+      <div>
+        <p class="eyebrow">Life as a game system</p>
+        <h1>Solo Levelling</h1>
+        <p class="hero-copy">Build discipline, intelligence, vitality, social confidence, and creativity through visible XP and meaningful consequences.</p>
+      </div>
+      <div class="hero-actions">
+        <button id="refresh-btn" class="ghost-btn">Refresh</button>
+        <button id="reset-btn" class="danger-btn">Reset Demo</button>
+      </div>
+    </header>
+
+    <main class="dashboard">
+      <section class="main-column">
+        <article class="panel level-panel">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Player</p>
+              <h2 id="player-name">Anjli</h2>
+            </div>
+            <div class="rank-badge">
+              <span>Rank</span>
+              <strong id="rank-letter">E</strong>
+            </div>
+          </div>
+          <div class="level-row">
+            <div>
+              <p class="label">Current level</p>
+              <div class="level-value">Level <strong id="level-number">1</strong></div>
+            </div>
+            <div>
+              <p class="label">Current streak</p>
+              <div class="level-value"><strong id="streak-value">0</strong> perfect days</div>
+            </div>
+          </div>
+          <div class="xp-track">
+            <div id="xp-bar" class="xp-fill"></div>
+          </div>
+          <div class="xp-meta">
+            <span id="xp-label">0 / 100 XP</span>
+            <span id="rank-label">Inconsistent</span>
+          </div>
+          <div id="next-unlock" class="unlock-card"></div>
+        </article>
+
+        <article class="panel quest-panel">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Today</p>
+              <h2>Daily Quests</h2>
+            </div>
+            <span id="daily-summary" class="summary-pill">0 / 0 cleared</span>
+          </div>
+          <div id="daily-quests" class="quest-list"></div>
+        </article>
+
+        <article class="panel quest-panel">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">This week</p>
+              <h2>Weekly Quests</h2>
+            </div>
+            <span class="summary-pill">Growth tasks</span>
+          </div>
+          <div id="weekly-quests" class="quest-list"></div>
+        </article>
+
+        <article class="panel quest-panel">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Optional</p>
+              <h2>Side Quests</h2>
+            </div>
+            <span class="summary-pill">Free XP</span>
+          </div>
+          <div id="side-quests" class="quest-list"></div>
+        </article>
+      </section>
+
+      <aside class="side-column">
+        <article class="panel stats-panel">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Attributes</p>
+              <h2>Stats</h2>
+            </div>
+            <span class="summary-pill">Identity arc</span>
+          </div>
+          <div id="stats-grid" class="stats-grid"></div>
+        </article>
+
+        <article class="panel penalties-panel">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Consequence</p>
+              <h2>Penalties</h2>
+            </div>
+            <span id="penalty-count" class="summary-pill">0 active</span>
+          </div>
+          <div id="penalties-list" class="penalties-list"></div>
+        </article>
+
+        <article class="panel progress-panel">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Last 30 days</p>
+              <h2>Consistency Grid</h2>
+            </div>
+            <span class="summary-pill">Rank engine</span>
+          </div>
+          <div id="progress-grid" class="progress-grid"></div>
+        </article>
+
+        <article class="panel log-panel">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">System feed</p>
+              <h2>Activity Log</h2>
+            </div>
+            <span class="summary-pill">Recent</span>
+          </div>
+          <div id="log-list" class="log-list"></div>
+        </article>
+      </aside>
+    </main>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

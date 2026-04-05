@@ -1,0 +1,4 @@
+.venv/
+__pycache__/
+*.pyc
+data/life_rpg_state.json
