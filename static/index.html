@@ -88,6 +88,49 @@
           </div>
           <div id="side-quests" class="quest-list"></div>
         </article>
+
+        <article class="panel quest-panel">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Control Room</p>
+              <h2>Quest Manager</h2>
+            </div>
+            <span id="manager-mode" class="summary-pill">Create mode</span>
+          </div>
+          <form id="quest-form" class="quest-form">
+            <label>
+              <span>Title</span>
+              <input id="quest-title" maxlength="60" required>
+            </label>
+            <label>
+              <span>Description</span>
+              <textarea id="quest-description" rows="3"></textarea>
+            </label>
+            <div class="quest-form-grid">
+              <label>
+                <span>Kind</span>
+                <select id="quest-kind"></select>
+              </label>
+              <label>
+                <span>Stat</span>
+                <select id="quest-stat"></select>
+              </label>
+              <label>
+                <span>XP</span>
+                <input id="quest-xp" type="number" min="1" value="10" required>
+              </label>
+              <label>
+                <span>Penalty XP</span>
+                <input id="quest-penalty-xp" type="number" value="-15">
+              </label>
+            </div>
+            <div class="quest-actions">
+              <button id="quest-save-btn" type="submit" class="primary-btn">Save Quest</button>
+              <button id="quest-cancel-btn" type="button" class="ghost-btn">Cancel Edit</button>
+            </div>
+          </form>
+          <div id="manager-quests" class="manager-list"></div>
+        </article>
       </section>
 
       <aside class="side-column">

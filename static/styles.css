@@ -25,6 +25,27 @@ body {
 }
 
 button { font: inherit; border: 0; cursor: pointer; }
+input,
+select,
+textarea {
+  width: 100%;
+  font: inherit;
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 12px 14px;
+}
+textarea {
+  resize: vertical;
+  min-height: 88px;
+}
+label span {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
 
 .page-shell { width: min(1240px, calc(100% - 28px)); margin: 20px auto 36px; }
 .panel {
@@ -95,16 +116,42 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
 .unlock-distance { display: inline-block; margin-top: 10px; color: var(--gold); }
 
 .quest-list, .stats-grid, .penalties-list, .log-list { display: grid; gap: 14px; }
+.quest-form,
+.manager-list,
 .quest-card, .stat-card, .penalty-card, .log-list p {
   border-radius: 18px;
+}
+.quest-card, .stat-card, .penalty-card, .manager-card, .log-list p, .quest-form {
   border: 1px solid var(--line);
   background: rgba(255, 255, 255, 0.03);
 }
 .quest-card { display: grid; gap: 16px; padding: 16px; }
+.quest-form,
+.manager-card {
+  padding: 16px;
+}
+.quest-form {
+  display: grid;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+.quest-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.manager-list {
+  display: grid;
+  gap: 14px;
+}
+.manager-card {
+  display: grid;
+  gap: 14px;
+}
 .quest-card.completed { border-color: rgba(123, 211, 168, 0.3); }
 .quest-card.missed { border-color: rgba(255, 137, 117, 0.3); }
 .quest-head { display: flex; justify-content: space-between; gap: 10px; margin-bottom: 6px; }
-.quest-copy p, .penalty-card p, .log-list p, .empty-state { margin: 0; color: var(--muted); line-height: 1.5; }
+.quest-copy p, .penalty-card p, .manager-card p, .log-list p, .empty-state { margin: 0; color: var(--muted); line-height: 1.5; }
 .quest-meta { margin-top: 12px; font-size: 0.92rem; color: var(--muted); flex-wrap: wrap; }
 .quest-actions { display: flex; gap: 10px; flex-wrap: wrap; }
 .status-badge {
@@ -135,4 +182,5 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
   .hero-panel, .level-row, .xp-meta, .quest-head, .stat-head, .section-head { display: grid; }
   .hero-actions, .quest-actions { flex-direction: column; }
   .progress-grid { grid-template-columns: repeat(5, 1fr); }
+  .quest-form-grid { grid-template-columns: 1fr; }
 }

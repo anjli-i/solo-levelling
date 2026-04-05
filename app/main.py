@@ -5,6 +5,7 @@ from dataclasses import asdict, dataclass, field
 from datetime import date, datetime, timedelta
 from pathlib import Path
 from typing import Any, Literal
+from uuid import uuid4
 
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import HTMLResponse
@@ -88,6 +89,15 @@ class LifeRPGState:
 
 class QuestAction(BaseModel):
     action: Literal["complete", "miss"]
+
+
+class QuestPayload(BaseModel):
+    title: str
+    description: str
+    kind: QuestKind
+    stat: StatName
+    xp: int
+    penalty_xp: int = 0
 
 
 def today() -> date:
@@ -249,6 +259,20 @@ def find_quest(state: LifeRPGState, quest_id: str) -> Quest:
     raise HTTPException(status_code=404, detail="Quest not found.")
 
 
+def normalize_quest_payload(payload: QuestPayload) -> QuestPayload:
+    title = payload.title.strip()
+    description = payload.description.strip()
+    if not title:
+        raise HTTPException(status_code=400, detail="Title is required.")
+    if payload.xp <= 0:
+        raise HTTPException(status_code=400, detail="XP must be greater than 0.")
+    if payload.kind != "daily" and payload.penalty_xp != 0:
+        raise HTTPException(status_code=400, detail="Only daily quests can use penalty XP.")
+    payload.title = title
+    payload.description = description
+    return payload
+
+
 def quest_status(quest: Quest, day: date) -> str:
     marker = day.isoformat()
     if quest.kind == "daily":
@@ -303,6 +327,41 @@ def miss_quest(state: LifeRPGState, quest: Quest, day: date) -> None:
         raise HTTPException(status_code=400, detail="Quest already marked missed.")
     quest.misses.append(day.isoformat())
     apply_penalty(state, quest, day)
+
+
+def create_quest(state: LifeRPGState, payload: QuestPayload) -> Quest:
+    payload = normalize_quest_payload(payload)
+    quest = Quest(
+        id=f"quest-{uuid4().hex[:10]}",
+        title=payload.title,
+        description=payload.description,
+        kind=payload.kind,
+        stat=payload.stat,
+        xp=payload.xp,
+        penalty_xp=payload.penalty_xp if payload.kind == "daily" else 0,
+    )
+    state.quests.append(quest)
+    append_log(state, f"Created quest '{quest.title}'.")
+    return quest
+
+
+def update_quest_details(state: LifeRPGState, quest_id: str, payload: QuestPayload) -> Quest:
+    payload = normalize_quest_payload(payload)
+    quest = find_quest(state, quest_id)
+    quest.title = payload.title
+    quest.description = payload.description
+    quest.kind = payload.kind
+    quest.stat = payload.stat
+    quest.xp = payload.xp
+    quest.penalty_xp = payload.penalty_xp if payload.kind == "daily" else 0
+    append_log(state, f"Updated quest '{quest.title}'.")
+    return quest
+
+
+def delete_quest(state: LifeRPGState, quest_id: str) -> None:
+    quest = find_quest(state, quest_id)
+    state.quests = [item for item in state.quests if item.id != quest_id]
+    append_log(state, f"Deleted quest '{quest.title}'.")
 
 
 def resolve_penalty(state: LifeRPGState, penalty_id: str) -> None:
@@ -406,6 +465,15 @@ def api_state(state: LifeRPGState) -> dict[str, Any]:
             "totalDaily": daily_total,
             "quests": quests,
         },
+        "questManager": {
+            "quests": quests,
+            "stats": [{"key": key, "label": label} for key, label in STAT_LABELS.items()],
+            "kinds": [
+                {"key": "daily", "label": "Daily"},
+                {"key": "weekly", "label": "Weekly"},
+                {"key": "side", "label": "Side"},
+            ],
+        },
         "penalties": [
             {
                 "id": penalty.id,
@@ -443,6 +511,27 @@ async def update_quest(quest_id: str, payload: QuestAction) -> dict[str, Any]:
         complete_quest(game_state, quest, today())
     else:
         miss_quest(game_state, quest, today())
+    save_state(game_state)
+    return api_state(game_state)
+
+
+@app.post("/api/quests")
+async def create_quest_action(payload: QuestPayload) -> dict[str, Any]:
+    create_quest(game_state, payload)
+    save_state(game_state)
+    return api_state(game_state)
+
+
+@app.put("/api/quests/{quest_id}/details")
+async def update_quest_details_action(quest_id: str, payload: QuestPayload) -> dict[str, Any]:
+    update_quest_details(game_state, quest_id, payload)
+    save_state(game_state)
+    return api_state(game_state)
+
+
+@app.delete("/api/quests/{quest_id}")
+async def delete_quest_action(quest_id: str) -> dict[str, Any]:
+    delete_quest(game_state, quest_id)
     save_state(game_state)
     return api_state(game_state)
 
