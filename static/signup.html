@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign up — Solo Levelling</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body class="auth-body" data-auth-page="signup">
+  <div class="page-shell auth-wrap">
+    <article class="panel auth-card">
+      <p class="eyebrow">Solo Levelling</p>
+      <h1>Create account</h1>
+      <p class="hero-copy auth-lead">Each account has its own quests, XP, and history.</p>
+      <p id="auth-error" class="auth-error" role="alert"></p>
+      <form id="auth-form" class="auth-form">
+        <label>
+          <span>Email</span>
+          <input id="email" type="email" autocomplete="email" required>
+        </label>
+        <label>
+          <span>Password</span>
+          <input id="password" type="password" autocomplete="new-password" required minlength="6">
+        </label>
+        <button type="submit" class="primary-btn auth-submit">Sign up</button>
+      </form>
+      <p class="auth-switch">Already have an account? <a href="/login">Sign in</a></p>
+    </article>
+  </div>
+  <script src="/config.js"></script>
+  <script type="module" src="/static/auth-app.js"></script>
+</body>
+</html>
